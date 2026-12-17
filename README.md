@@ -29,7 +29,7 @@ exploitation, no brute forcing of credentials, no fuzzing of parameters.
 | Stage | What you get |
 | --- | --- |
 | DNS | A, AAAA, MX, NS, TXT, CNAME, SOA, CAA plus the `_dmarc` record |
-| Subdomains | Certificate transparency (crt.sh) merged with a DNS wordlist pass, every host resolved, dead entries flagged |
+| Subdomains | Certificate transparency from three sources (crt.sh, Cert Spotter, HackerTarget) merged with a DNS wordlist pass, every host resolved, dead entries flagged |
 | Ports | TCP connect scan over a curated service list (or your own range), with banner grab |
 | Web | Status, server, page title, redirects, security headers, TLS issuer and expiry |
 | Analysis | Findings ranked critical to low with a recommendation for each, and a 0-100 score |
@@ -117,8 +117,10 @@ wordlists/subdomains.txt default subdomain list
 
 - Connect scans see only TCP services that accept a connection. Filtered ports
   look closed from outside.
-- Subdomain discovery only finds names that appear in certificate logs, resolve
-  publicly, or exist in the wordlist. Wildcard DNS makes the wordlist pass noisy,
+- Subdomain discovery only finds names that appear in public certificate logs,
+  resolve publicly, or exist in the wordlist. All three certificate sources are
+  queried every run and merged, so one source rate limiting you does not empty
+  the results. Wildcard DNS makes the wordlist pass noisy,
   so read those results with care.
 - Header and TLS checks are point-in-time. Re-run after changes.
 - No authentication is attempted and nothing is exploited. Findings describe
