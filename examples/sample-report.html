@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tito Recon report - example.com</title>
+<style>
+  :root {
+    --blue: #087CFF;
+    --pink: #FF2E9D;
+    --bg: #050711;
+    --panel: #0C1020;
+    --panel-2: #11162B;
+    --line: #1E2743;
+    --text: #E8ECF7;
+    --muted: #8A93A6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  header {
+    border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    background: radial-gradient(120% 140% at 0% 0%, rgba(8,124,255,.18), transparent 60%),
+                radial-gradient(120% 140% at 100% 0%, rgba(255,46,157,.14), transparent 60%),
+                var(--panel);
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .2px; }
+  h1 span { color: var(--blue); }
+  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 36px 0 12px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; margin-top: 20px; }
+  .score {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+    padding: 20px; text-align: center;
+  }
+  .score .num { font-size: 46px; font-weight: 700; line-height: 1; color: var(--blue); }
+  .score .grade { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-content: start; }
+  .badge {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    padding: 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+  }
+  .badge b { display: block; font-size: 22px; color: var(--text); letter-spacing: 0; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { background: var(--panel-2); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #BBD3FF; }
+  .sev {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--c);
+    border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  .muted { color: var(--muted); }
+  .note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>Tito</span> Recon - external security assessment</h1>
+    <div class="meta">Target: <b>example.com</b> &nbsp;|&nbsp; Generated: 2026-12-17 14:55:04 &nbsp;|&nbsp; Titosploit</div>
+    <div class="grid">
+      <div class="score">
+        <div class="num">64</div>
+        <div class="grade">Grade C / 100</div>
+      </div>
+      <div class="badges"><div class="badge"><span class="dot" style="--c:#FF2E9D"></span><b>0</b> critical</div><div class="badge"><span class="dot" style="--c:#FF6B3D"></span><b>0</b> high</div><div class="badge"><span class="dot" style="--c:#FFC53D"></span><b>3</b> medium</div><div class="badge"><span class="dot" style="--c:#4FA3FF"></span><b>4</b> low</div></div>
+    </div>
+  </header>
+
+  <h2>Findings</h2>
+  <table><thead><tr><th>Severity</th><th>Finding</th><th>Area</th><th>Recommendation</th></tr></thead><tbody><tr><td><span class="sev" style="--c:#FFC53D">medium</span></td><td><strong>Missing HSTS header</strong><div class="muted">https://example.com does not send Strict-Transport-Security, so a first request can be downgraded to plain HTTP. Also seen on: https://www.example.com.</div></td><td>Web headers</td><td>Send Strict-Transport-Security with a max-age of at least one year, and add preload once confident.</td></tr><tr><td><span class="sev" style="--c:#FFC53D">medium</span></td><td><strong>Missing Content-Security-Policy</strong><div class="muted">https://example.com has no CSP, so the browser gets no instruction limiting where scripts may load from. Also seen on: https://www.example.com.</div></td><td>Web headers</td><td>Add a Content-Security-Policy that allows only the sources the site actually uses.</td></tr><tr><td><span class="sev" style="--c:#FFC53D">medium</span></td><td><strong>5 subdomain(s) named in certificates no longer resolve</strong><div class="muted">These hosts appear in certificate transparency but return no address: dev.example.com, emudhra-lab.example.com, m.example.com, products.example.com, support.example.com. A record still pointing at a service you no longer control can be taken over.</div></td><td>Attack surface</td><td>Confirm each host is retired and delete its DNS records, or re-point it at a service you control.</td></tr><tr><td><span class="sev" style="--c:#4FA3FF">low</span></td><td><strong>Missing X-Frame-Options header</strong><div class="muted">http://example.com does not send X-Frame-Options. Also seen on: https://example.com, http://www.example.com, https://www.example.com.</div></td><td>Web headers</td><td>Send X-Frame-Options: DENY or SAMEORIGIN on every response, or use frame-ancestors in the Content-Security-Policy.</td></tr><tr><td><span class="sev" style="--c:#4FA3FF">low</span></td><td><strong>Missing X-Content-Type-Options header</strong><div class="muted">http://example.com does not send X-Content-Type-Options. Also seen on: https://example.com, http://www.example.com, https://www.example.com.</div></td><td>Web headers</td><td>Send X-Content-Type-Options: nosniff on every response so browsers stop guessing content types.</td></tr><tr><td><span class="sev" style="--c:#4FA3FF">low</span></td><td><strong>Missing Referrer-Policy header</strong><div class="muted">http://example.com does not send Referrer-Policy. Also seen on: https://example.com, http://www.example.com, https://www.example.com.</div></td><td>Web headers</td><td>Send Referrer-Policy: strict-origin-when-cross-origin, or no-referrer if the site needs nothing passed on.</td></tr><tr><td><span class="sev" style="--c:#4FA3FF">low</span></td><td><strong>Technology disclosure in headers</strong><div class="muted">http://example.com advertises: server=cloudflare Also seen on: https://example.com, http://www.example.com, https://www.example.com.</div></td><td>Information disclosure</td><td>Remove or generalise headers that name product versions.</td></tr></tbody></table>
+
+  <h2>DNS records</h2>
+  <table><thead><tr><th>Type</th><th>Value</th></tr></thead><tbody><tr><td><code>A</code></td><td>172.66.147.243, 104.20.23.154</td></tr><tr><td><code>AAAA</code></td><td>2606:4700:10::ac42:93f3, 2606:4700:10::6814:179a</td></tr><tr><td><code>MX</code></td><td>0 .</td></tr><tr><td><code>NS</code></td><td>hera.ns.cloudflare.com., elliott.ns.cloudflare.com.</td></tr><tr><td><code>TXT</code></td><td>&quot;v=spf1 -all&quot;, &quot;_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9&quot;</td></tr><tr><td><code>CNAME</code></td><td><span class="muted">none</span></td></tr><tr><td><code>SOA</code></td><td>elliott.ns.cloudflare.com. dns.cloudflare.com. 2422151317 10000 2400 604800 1800</td></tr><tr><td><code>CAA</code></td><td><span class="muted">none</span></td></tr><tr><td><code>DMARC</code></td><td>v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s</td></tr></tbody></table>
+
+  <h2>Subdomains (2 resolved)</h2>
+  <table><thead><tr><th>Host</th><th>Address</th><th>Source</th></tr></thead><tbody><tr><td><code>example.com</code></td><td>172.66.147.243, 104.20.23.154, 2606:4700:10::ac42:93f3, 2606:4700:10::6814:179a</td><td>certspotter, crt.sh, hackertarget</td></tr><tr><td><code>www.example.com</code></td><td>104.20.23.154, 172.66.147.243, 2606:4700:10::ac42:93f3, 2606:4700:10::6814:179a</td><td>crt.sh, hackertarget, wordlist</td></tr><tr><td><code>dev.example.com</code></td><td><span class="muted">does not resolve</span></td><td>crt.sh</td></tr><tr><td><code>emudhra-lab.example.com</code></td><td><span class="muted">does not resolve</span></td><td>certspotter</td></tr><tr><td><code>m.example.com</code></td><td><span class="muted">does not resolve</span></td><td>crt.sh</td></tr><tr><td><code>products.example.com</code></td><td><span class="muted">does not resolve</span></td><td>crt.sh</td></tr><tr><td><code>support.example.com</code></td><td><span class="muted">does not resolve</span></td><td>crt.sh</td></tr></tbody></table>
+
+  <h2>Open ports</h2>
+  <table><thead><tr><th>Host</th><th>Port</th><th>Service</th><th>Banner</th></tr></thead><tbody><tr><td colspan="4" class="muted">port scanning was skipped</td></tr></tbody></table>
+
+  <h2>Web endpoints</h2>
+  <table><thead><tr><th>URL</th><th>Status</th><th>Server</th><th>TLS</th><th>Title</th></tr></thead><tbody><tr><td><code>http://example.com</code></td><td>200</td><td>cloudflare</td><td>-</td><td>Example Domain</td></tr><tr><td><code>https://example.com</code></td><td>200</td><td>cloudflare</td><td>Cloudflare TLS Issuing ECC CA 3, expires in 67 days</td><td>Example Domain</td></tr><tr><td><code>http://www.example.com</code></td><td>200</td><td>cloudflare</td><td>-</td><td>Example Domain</td></tr><tr><td><code>https://www.example.com</code></td><td>200</td><td>cloudflare</td><td>Cloudflare TLS Issuing ECC CA 3, expires in 67 days</td><td>Example Domain</td></tr></tbody></table>
+
+  <footer>
+    This assessment was performed by Titosploit against a target the client confirmed it owns or is authorised to test. Testing was limited to passive and low-impact checks: public DNS, certificate transparency, TCP connect probing and HTTP header collection.<br>
+    Prepared by Titosploit - generated by Tito Recon v1.0.0.
+  </footer>
+</div>
+</body>
+</html>
